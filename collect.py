@@ -2,7 +2,7 @@
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -34,8 +34,10 @@ def snapshot(chart, symbol, expected):
     bars = pd.DataFrame(chart["indicators"]["quote"][0],
                         index=pd.to_datetime(chart["timestamp"], unit="s", utc=True).tz_convert(NY).date)
     bars = bars.loc[bars.index <= expected, ["open", "high", "low", "close", "volume"]].dropna().sort_index()
-    if len(bars) < 60 or bars.index[-1] != expected or not bars.index.is_unique:
-        raise ValueError(f"{symbol}: insufficient or stale bars; expected {expected}")
+    bars = bars.loc[~bars.index.duplicated(keep="first")]
+    latest = bars.index[-1] if len(bars) else None
+    if len(bars) < 60 or latest != expected:
+        raise ValueError(f"{symbol}: {len(bars)} daily bars; latest {latest}, expected {expected}")
     close = bars.close
     macd = close.ewm(span=12, adjust=False).mean() - close.ewm(span=26, adjust=False).mean()
     signal = macd.ewm(span=9, adjust=False).mean()
@@ -49,7 +51,9 @@ def snapshot(chart, symbol, expected):
 
 
 def collect(symbol, expected):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?interval=1d&range=1y"
+    end = int(datetime.combine(expected + timedelta(days=1), datetime.min.time(), NY).timestamp())
+    start = end - 366 * 86400
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?interval=1d&period1={start}&period2={end}"
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:

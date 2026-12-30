@@ -1,14 +1,14 @@
 {
   "source": "Yahoo Finance",
   "price_basis": "daily OHLC, no dividend adjustment",
-  "collected_utc": "2026-12-29T20:45:52.574433+00:00",
+  "collected_utc": "2026-12-30T02:08:22.842493+00:00",
   "stocks": [
     {
       "symbol": "NVDA",
       "currency": "USD",
       "session": "2026-12-28",
-      "expected_session": "2026-12-28",
-      "sessions_behind": 0,
+      "expected_session": "2026-12-29",
+      "sessions_behind": 1,
       "daily_bars": [
         {
           "date": "2026-11-30",
@@ -183,8 +183,8 @@
       "symbol": "TSLA",
       "currency": "USD",
       "session": "2026-12-28",
-      "expected_session": "2026-12-28",
-      "sessions_behind": 0,
+      "expected_session": "2026-12-29",
+      "sessions_behind": 1,
       "daily_bars": [
         {
           "date": "2026-11-30",

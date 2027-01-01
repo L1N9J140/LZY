@@ -1,14 +1,14 @@
 {
   "source": "Yahoo Finance",
   "price_basis": "daily OHLC, no dividend adjustment",
-  "collected_utc": "2026-12-31T20:30:37.856869+00:00",
+  "collected_utc": "2027-01-01T02:03:54.612800+00:00",
   "stocks": [
     {
       "symbol": "NVDA",
       "currency": "USD",
       "session": "2026-12-30",
-      "expected_session": "2026-12-30",
-      "sessions_behind": 0,
+      "expected_session": "2026-12-31",
+      "sessions_behind": 1,
       "daily_bars": [
         {
           "date": "2026-12-02",
@@ -174,17 +174,17 @@
       "ma5": 140.25400085449218,
       "ma20": 135.52500076293944,
       "ma60": 173.19583485921223,
-      "macd": -5.711800217139881,
-      "macd_signal": -8.668480761056664,
-      "macd_histogram": 2.9566805439167823,
-      "rsi14": 43.79381642685649
+      "macd": -5.71180021289689,
+      "macd_signal": -8.668480754817002,
+      "macd_histogram": 2.9566805419201128,
+      "rsi14": 43.79381644408249
     },
     {
       "symbol": "TSLA",
       "currency": "USD",
       "session": "2026-12-30",
-      "expected_session": "2026-12-30",
-      "sessions_behind": 0,
+      "expected_session": "2026-12-31",
+      "sessions_behind": 1,
       "daily_bars": [
         {
           "date": "2026-12-02",
@@ -350,10 +350,10 @@
       "ma5": 389.0299926757813,
       "ma20": 381.4699981689453,
       "ma60": 382.3774988810221,
-      "macd": 1.5432725321956013,
-      "macd_signal": 0.08054816179914695,
-      "macd_histogram": 1.4627243703964543,
-      "rsi14": 52.352821566194585
+      "macd": 1.5432725514114622,
+      "macd_signal": 0.08054819005771924,
+      "macd_histogram": 1.462724361353743,
+      "rsi14": 52.35282160221371
     }
   ]
 }
